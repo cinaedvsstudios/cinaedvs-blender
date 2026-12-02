@@ -1,0 +1,19 @@
+schema_version = "1.0.0"
+
+id = "missing_file_rescuer"
+version = "0.21.6"
+name = "CINAEDVS File Rescue"
+tagline = "Controlled missing-file matching and repair for Blender"
+maintainer = "Chris"
+website = "https://github.com/cinaedvsstudios/cinaedvs-blender/issues"
+type = "add-on"
+
+tags = ["System"]
+blender_version_min = "5.0.0"
+platforms = ["windows-x64"]
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Chris"]
+
+[permissions]
+files = "Scans selected folders and updates external paths in open files"
+clipboard = "Copy file paths and diagnostic logs on request"
