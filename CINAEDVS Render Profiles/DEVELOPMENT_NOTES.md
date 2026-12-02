@@ -1,0 +1,8 @@
+# CINAEDVS Render Profiles — append-only development notes
+
+## 2026-12-02 — v0.0.1 / integration
+Initial build and original source archive preserved in archives/. Reported 10/10 independent Python tests; native Blender untested. Shared guide read, public support repository verified, website page/card/sitemap committed and re-read. Live deployment not verified. Source archive not yet extracted. Next source revision must follow shared guide and retain old archives.
+## 2026-12-02 — v0.0.2 / shared sidebar
+- Added native VIEW_3D/UI panel in shared CINAEDVS category, unique CRP_PT_sidebar and crp.launch/crp.info, no dependency on File Rescue. Launch toggles the inline manager; both entry points reuse the same draw_manager function and staged state. Added offline Info / Help quick-start and action-specific tooltips for all 16 operators. Manifest support website set to shared public tracker, maintainer CINAEDVS Studios.
+- 13/13 Python tests passed (10 core, 3 static integration); source compilation, TOML and ZIP integrity checks passed. Native Blender runtime/CLI, UI and coexistence untested. 38 profiles and 62 field definitions unchanged.
+- Both 0.0.2 archives saved directly to F: and transfer SHA-256 verified. Installation: 5f567890efda683e7b738ac8c9585b317f68f2ccb848f0502e965a6b0eadabd1; source: dca785daa552ab5382d29822092706eb361951edff39407e0e43bdfbcbabb636. Prior 0.0.1 archives preserved. Individual source transfer was incomplete (Python/manifest/license rejected), so the verified complete source ZIP is authoritative; extract to current_version before next local source edit. Partial transfer isolated as staged_partial_0.0.2. Native local ZIP update shortcut remains pending. No public release or website change.

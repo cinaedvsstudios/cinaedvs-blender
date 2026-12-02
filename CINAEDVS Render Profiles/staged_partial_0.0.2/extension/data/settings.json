@@ -1,0 +1,664 @@
+[
+  {
+    "engine": "CYCLES",
+    "group": "Render Sampling",
+    "path": "cycles.samples",
+    "label": "Max Samples",
+    "type": "int",
+    "help": "Maximum samples per pixel. Adaptive sampling can stop earlier.",
+    "impact": "Higher limits can reduce noise but take longer; they do not guarantee improvement.",
+    "min": 1,
+    "max": 16777216
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Render Sampling",
+    "path": "cycles.use_adaptive_sampling",
+    "label": "Adaptive Sampling",
+    "type": "bool",
+    "help": "Spend additional samples primarily on noisy areas.",
+    "impact": "Usually improves efficiency; inspect animated frames for stability."
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Render Sampling",
+    "path": "cycles.adaptive_threshold",
+    "label": "Noise Threshold",
+    "type": "float",
+    "help": "Target noise level for adaptive sampling. Zero requests an automatic threshold.",
+    "impact": "Lower nonzero values generally mean more work and less noise.",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Render Sampling",
+    "path": "cycles.adaptive_min_samples",
+    "label": "Min Samples",
+    "type": "int",
+    "help": "Minimum samples before adaptive termination. Zero is automatic.",
+    "impact": "Higher values can protect difficult details and improve consistency, but cost time.",
+    "min": 0,
+    "max": 4096
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Render Sampling",
+    "path": "cycles.time_limit",
+    "label": "Time Limit (seconds)",
+    "type": "float",
+    "help": "Limit sampling time; zero disables the limit.",
+    "impact": "Short limits may leave difficult regions noisy; not a hard total job duration.",
+    "min": 0,
+    "max": 86400
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Render Sampling",
+    "path": "cycles.use_denoising",
+    "label": "Denoise",
+    "type": "bool",
+    "help": "Remove remaining sampling noise after rendering.",
+    "impact": "Can substantially improve noisy images, but insufficient samples may smear detail."
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Render Sampling",
+    "path": "cycles.denoiser",
+    "label": "Denoiser",
+    "type": "enum",
+    "help": "Choose the denoising implementation.",
+    "impact": "Availability depends on Blender, hardware and drivers.",
+    "choices": [
+      "OPENIMAGEDENOISE",
+      "OPTIX"
+    ]
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Render Sampling",
+    "path": "cycles.denoising_input_passes",
+    "label": "Denoising Passes",
+    "type": "enum",
+    "help": "Additional inputs guide denoising.",
+    "impact": "Albedo and normals can help preserve detail; use extra memory.",
+    "choices": [
+      "RGB",
+      "RGB_ALBEDO",
+      "RGB_ALBEDO_NORMAL"
+    ]
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Render Sampling",
+    "path": "cycles.denoising_prefilter",
+    "label": "Prefilter",
+    "type": "enum",
+    "help": "Prefilter denoiser auxiliary passes.",
+    "impact": "Accurate filtering may improve noisy input at additional cost.",
+    "choices": [
+      "NONE",
+      "FAST",
+      "ACCURATE"
+    ]
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Render Sampling",
+    "path": "cycles.denoising_quality",
+    "label": "Denoising Quality",
+    "type": "enum",
+    "help": "Trade denoising speed for accuracy.",
+    "impact": "High quality may preserve more detail, especially at limited samples.",
+    "choices": [
+      "FAST",
+      "BALANCED",
+      "HIGH"
+    ]
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Render Sampling",
+    "path": "cycles.denoising_use_gpu",
+    "label": "GPU Denoising",
+    "type": "bool",
+    "help": "Allow supported GPU denoising.",
+    "impact": "May reduce processing time but increases device memory usage."
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Viewport Sampling",
+    "path": "cycles.preview_samples",
+    "label": "Max Samples",
+    "type": "int",
+    "help": "Limit viewport sampling; zero may allow unlimited sampling.",
+    "impact": "Lower values improve responsiveness; viewport noise may remain.",
+    "min": 0,
+    "max": 16777216
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Viewport Sampling",
+    "path": "cycles.use_preview_adaptive_sampling",
+    "label": "Adaptive Sampling",
+    "type": "bool",
+    "help": "Adapt viewport sampling to noise.",
+    "impact": "Can reduce unnecessary sampling."
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Viewport Sampling",
+    "path": "cycles.preview_adaptive_threshold",
+    "label": "Noise Threshold",
+    "type": "float",
+    "help": "Viewport adaptive noise target.",
+    "impact": "Lower nonzero values generally need more sampling.",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Viewport Sampling",
+    "path": "cycles.preview_adaptive_min_samples",
+    "label": "Min Samples",
+    "type": "int",
+    "help": "Minimum viewport samples before adaptive termination.",
+    "impact": "Higher values increase minimum work.",
+    "min": 0,
+    "max": 4096
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Viewport Sampling",
+    "path": "cycles.use_preview_denoising",
+    "label": "Denoise",
+    "type": "bool",
+    "help": "Denoise rendered viewport.",
+    "impact": "Reduces visible noise but has processing cost."
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Viewport Sampling",
+    "path": "cycles.preview_denoising_start_sample",
+    "label": "Start Sample",
+    "type": "int",
+    "help": "Delay viewport denoising until this sample.",
+    "impact": "Later start avoids denoising very sparse samples, but delays clean preview.",
+    "min": 1,
+    "max": 4096
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Light Paths",
+    "path": "cycles.max_bounces",
+    "label": "Total Bounces",
+    "type": "int",
+    "help": "Overall light path bounce limit.",
+    "impact": "Higher values may preserve complex lighting or transparency at increased render cost; lower values can alter the image.",
+    "min": 0,
+    "max": 1024
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Light Paths",
+    "path": "cycles.diffuse_bounces",
+    "label": "Diffuse Bounces",
+    "type": "int",
+    "help": "Indirect diffuse surface interactions.",
+    "impact": "Higher values may preserve complex lighting or transparency at increased render cost; lower values can alter the image.",
+    "min": 0,
+    "max": 1024
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Light Paths",
+    "path": "cycles.glossy_bounces",
+    "label": "Glossy Bounces",
+    "type": "int",
+    "help": "Reflection interactions.",
+    "impact": "Higher values may preserve complex lighting or transparency at increased render cost; lower values can alter the image.",
+    "min": 0,
+    "max": 1024
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Light Paths",
+    "path": "cycles.transmission_bounces",
+    "label": "Transmission Bounces",
+    "type": "int",
+    "help": "Refraction and transmission interactions.",
+    "impact": "Higher values may preserve complex lighting or transparency at increased render cost; lower values can alter the image.",
+    "min": 0,
+    "max": 1024
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Light Paths",
+    "path": "cycles.volume_bounces",
+    "label": "Volume Bounces",
+    "type": "int",
+    "help": "Scattering interactions within volumes.",
+    "impact": "Higher values may preserve complex lighting or transparency at increased render cost; lower values can alter the image.",
+    "min": 0,
+    "max": 1024
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Light Paths",
+    "path": "cycles.transparent_max_bounces",
+    "label": "Transparent Bounces",
+    "type": "int",
+    "help": "Transparent surface intersections, useful for layered foliage.",
+    "impact": "Higher values may preserve complex lighting or transparency at increased render cost; lower values can alter the image.",
+    "min": 0,
+    "max": 1024
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Light Paths",
+    "path": "cycles.sample_clamp_direct",
+    "label": "Direct Clamp",
+    "type": "float",
+    "help": "Limit bright sample contributions. Zero disables clamping.",
+    "impact": "Lower nonzero values suppress fireflies but can remove legitimate bright lighting.",
+    "min": 0,
+    "max": 100000
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Light Paths",
+    "path": "cycles.sample_clamp_indirect",
+    "label": "Indirect Clamp",
+    "type": "float",
+    "help": "Limit bright sample contributions. Zero disables clamping.",
+    "impact": "Lower nonzero values suppress fireflies but can remove legitimate bright lighting.",
+    "min": 0,
+    "max": 100000
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Light Paths",
+    "path": "cycles.caustics_reflective",
+    "label": "Reflective Caustics",
+    "type": "bool",
+    "help": "Allow caustic light paths through reflection or refraction.",
+    "impact": "Can restore important lighting but often increases noise."
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Light Paths",
+    "path": "cycles.caustics_refractive",
+    "label": "Refractive Caustics",
+    "type": "bool",
+    "help": "Allow caustic light paths through reflection or refraction.",
+    "impact": "Can restore important lighting but often increases noise."
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Light Paths",
+    "path": "cycles.blur_glossy",
+    "label": "Filter Glossy",
+    "type": "float",
+    "help": "Blur difficult glossy light paths.",
+    "impact": "Higher values can reduce noise but soften reflection detail.",
+    "min": 0,
+    "max": 10
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Lights",
+    "path": "cycles.use_light_tree",
+    "label": "Light Tree",
+    "type": "bool",
+    "help": "Use light importance sampling for many lights.",
+    "impact": "May reduce noise; effect depends on scene."
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Lights",
+    "path": "cycles.light_sampling_threshold",
+    "label": "Light Threshold",
+    "type": "float",
+    "help": "Probabilistically skip small light contributions.",
+    "impact": "Higher values may improve speed with more variance.",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Path Guiding",
+    "path": "cycles.use_guiding",
+    "label": "Path Guiding",
+    "type": "bool",
+    "help": "Learn important indirect lighting paths. CPU support must be verified.",
+    "impact": "Can improve difficult interiors; training adds cost."
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Path Guiding",
+    "path": "cycles.guiding_training_samples",
+    "label": "Training Samples",
+    "type": "int",
+    "help": "Samples used for guiding training.",
+    "impact": "More training can improve guiding but adds work.",
+    "min": 0,
+    "max": 4096
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Path Guiding",
+    "path": "cycles.use_surface_guiding",
+    "label": "Surface Guiding",
+    "type": "bool",
+    "help": "Guide surface light paths.",
+    "impact": "Useful for difficult indirect surface lighting."
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Path Guiding",
+    "path": "cycles.use_volume_guiding",
+    "label": "Volume Guiding",
+    "type": "bool",
+    "help": "Guide scattering paths in volumes.",
+    "impact": "Useful in some volumetric scenes; availability varies."
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Film",
+    "path": "cycles.film_exposure",
+    "label": "Film Exposure",
+    "type": "float",
+    "help": "Scale Cycles film exposure.",
+    "impact": "Changes brightness rather than sampling quality.",
+    "min": 0,
+    "max": 100
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Film",
+    "path": "cycles.filter_width",
+    "label": "Pixel Filter Width",
+    "type": "float",
+    "help": "Width of pixel reconstruction filter.",
+    "impact": "Wider filters soften details; narrower filters may alias.",
+    "min": 0.01,
+    "max": 10
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Volumes",
+    "path": "cycles.volume_step_rate",
+    "label": "Step Rate",
+    "type": "float",
+    "help": "Multiplier for volume ray-marching step size.",
+    "impact": "Larger steps are faster but may miss fine volume detail.",
+    "min": 0.01,
+    "max": 100
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Volumes",
+    "path": "cycles.volume_max_steps",
+    "label": "Max Steps",
+    "type": "int",
+    "help": "Maximum volume integration steps.",
+    "impact": "Higher limits can preserve dense volumes at added cost.",
+    "min": 1,
+    "max": 65536
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Performance",
+    "path": "cycles.use_compact_bvh",
+    "label": "Compact BVH",
+    "type": "bool",
+    "help": "Use compact acceleration data where supported.",
+    "impact": "May reduce memory at a performance cost."
+  },
+  {
+    "engine": "CYCLES",
+    "group": "Performance",
+    "path": "cycles.use_spatial_splits",
+    "label": "Spatial Splits",
+    "type": "bool",
+    "help": "Split geometry in the acceleration structure.",
+    "impact": "Can improve tracing but cost build time and memory."
+  },
+  {
+    "engine": "BLENDER_EEVEE",
+    "group": "Sampling",
+    "path": "eevee.taa_render_samples",
+    "label": "Render Samples",
+    "type": "int",
+    "help": "Temporal samples accumulated for final images.",
+    "impact": "More samples may improve edges, shadows and stochastic effects at extra time.",
+    "min": 1,
+    "max": 4096
+  },
+  {
+    "engine": "BLENDER_EEVEE",
+    "group": "Sampling",
+    "path": "eevee.taa_samples",
+    "label": "Viewport Samples",
+    "type": "int",
+    "help": "Viewport temporal sampling budget.",
+    "impact": "Lower values improve responsiveness.",
+    "min": 0,
+    "max": 4096
+  },
+  {
+    "engine": "BLENDER_EEVEE",
+    "group": "Ray Tracing",
+    "path": "eevee.use_raytracing",
+    "label": "Ray Tracing",
+    "type": "bool",
+    "help": "Enable EEVEE ray-traced effects.",
+    "impact": "Improves some reflections and lighting, increases GPU work; screen-space limitations remain."
+  },
+  {
+    "engine": "BLENDER_EEVEE",
+    "group": "Ray Tracing",
+    "path": "eevee.ray_tracing_options.resolution_scale",
+    "label": "Ray Tracing Resolution",
+    "type": "enum",
+    "help": "Resolution divisor for ray tracing.",
+    "impact": "1 is full resolution; larger divisors reduce work and may lose detail.",
+    "choices": [
+      "1",
+      "2",
+      "4",
+      "8",
+      "16"
+    ]
+  },
+  {
+    "engine": "BLENDER_EEVEE",
+    "group": "Shadows",
+    "path": "eevee.shadow_ray_count",
+    "label": "Shadow Rays",
+    "type": "int",
+    "help": "Number of rays for stochastic shadows.",
+    "impact": "Higher count can reduce shadow noise at extra GPU cost.",
+    "min": 1,
+    "max": 64
+  },
+  {
+    "engine": "BLENDER_EEVEE",
+    "group": "Shadows",
+    "path": "eevee.shadow_step_count",
+    "label": "Shadow Steps",
+    "type": "int",
+    "help": "Steps per shadow ray.",
+    "impact": "More steps can improve accuracy at additional cost.",
+    "min": 1,
+    "max": 64
+  },
+  {
+    "engine": "BLENDER_EEVEE",
+    "group": "Volumes",
+    "path": "eevee.volumetric_samples",
+    "label": "Volume Samples",
+    "type": "int",
+    "help": "Number of volume depth samples.",
+    "impact": "Higher counts may preserve fine volume detail but increase cost.",
+    "min": 1,
+    "max": 256
+  },
+  {
+    "engine": "COMMON",
+    "group": "Film",
+    "path": "render.film_transparent",
+    "label": "Transparent Background",
+    "type": "bool",
+    "help": "Render world background as transparent alpha.",
+    "impact": "Does not remove environmental lighting; use an alpha-capable output format."
+  },
+  {
+    "engine": "COMMON",
+    "group": "Output",
+    "path": "render.resolution_x",
+    "label": "Resolution X",
+    "type": "int",
+    "help": "Base image width.",
+    "impact": "More pixels cost memory and time.",
+    "min": 4,
+    "max": 65536
+  },
+  {
+    "engine": "COMMON",
+    "group": "Output",
+    "path": "render.resolution_y",
+    "label": "Resolution Y",
+    "type": "int",
+    "help": "Base image height.",
+    "impact": "More pixels cost memory and time.",
+    "min": 4,
+    "max": 65536
+  },
+  {
+    "engine": "COMMON",
+    "group": "Output",
+    "path": "render.resolution_percentage",
+    "label": "Resolution Scale",
+    "type": "int",
+    "help": "Scale output width and height.",
+    "impact": "50% yields approximately one quarter of the pixel count.",
+    "min": 1,
+    "max": 1000
+  },
+  {
+    "engine": "COMMON",
+    "group": "Output",
+    "path": "render.fps",
+    "label": "Frame Rate",
+    "type": "int",
+    "help": "Frames per second before FPS base adjustment.",
+    "impact": "Changes playback timing; preserve unless intentionally changing delivery.",
+    "min": 1,
+    "max": 32767
+  },
+  {
+    "engine": "COMMON",
+    "group": "Output",
+    "path": "render.fps_base",
+    "label": "FPS Base",
+    "type": "float",
+    "help": "Frame rate divisor.",
+    "impact": "Used for fractional delivery frame rates.",
+    "min": 0.001,
+    "max": 1000
+  },
+  {
+    "engine": "COMMON",
+    "group": "Performance",
+    "path": "render.use_persistent_data",
+    "label": "Persistent Data",
+    "type": "bool",
+    "help": "Retain render data for repeated renders.",
+    "impact": "May accelerate animation at the cost of retained memory."
+  },
+  {
+    "engine": "COMMON",
+    "group": "Performance",
+    "path": "render.use_simplify",
+    "label": "Simplify",
+    "type": "bool",
+    "help": "Enable global scene simplification.",
+    "impact": "Reduces resource demands but can change visible geometry and detail."
+  },
+  {
+    "engine": "COMMON",
+    "group": "Performance",
+    "path": "render.simplify_subdivision_render",
+    "label": "Max Render Subdivision",
+    "type": "int",
+    "help": "Cap render subdivision when Simplify is enabled.",
+    "impact": "Lower values reduce memory and geometric detail.",
+    "min": 0,
+    "max": 16
+  },
+  {
+    "engine": "COMMON",
+    "group": "Performance",
+    "path": "render.simplify_subdivision",
+    "label": "Max Viewport Subdivision",
+    "type": "int",
+    "help": "Cap viewport subdivision when Simplify is enabled.",
+    "impact": "Lower values improve responsiveness.",
+    "min": 0,
+    "max": 16
+  },
+  {
+    "engine": "COMMON",
+    "group": "Performance",
+    "path": "render.simplify_child_particles_render",
+    "label": "Render Child Particles",
+    "type": "float",
+    "help": "Fraction of child particles when simplification is enabled.",
+    "impact": "Lower values reduce visible hair/particle density and memory.",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "engine": "COMMON",
+    "group": "Motion Blur",
+    "path": "render.use_motion_blur",
+    "label": "Motion Blur",
+    "type": "bool",
+    "help": "Simulate movement during shutter exposure.",
+    "impact": "An artistic choice; may increase cost and blur fine detail."
+  },
+  {
+    "engine": "COMMON",
+    "group": "Motion Blur",
+    "path": "render.motion_blur_shutter",
+    "label": "Shutter",
+    "type": "float",
+    "help": "Exposure duration in frame units.",
+    "impact": "Higher values increase motion streak length.",
+    "min": 0,
+    "max": 10
+  },
+  {
+    "engine": "COMMON",
+    "group": "Color Management",
+    "path": "view_settings.exposure",
+    "label": "Exposure",
+    "type": "float",
+    "help": "Adjust displayed exposure in stops.",
+    "impact": "One stop doubles or halves scene-linear exposure; preserve artistic intent.",
+    "min": -32,
+    "max": 32
+  },
+  {
+    "engine": "COMMON",
+    "group": "Color Management",
+    "path": "view_settings.gamma",
+    "label": "Gamma",
+    "type": "float",
+    "help": "Adjust display gamma.",
+    "impact": "Changes tonal appearance, not sampling accuracy.",
+    "min": 0.01,
+    "max": 10
+  }
+]
